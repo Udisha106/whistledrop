@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: whistledrop
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/whistledrop}
+    username: ${DB_USER:whistle}
+    password: ${DB_PASSWORD:whistle_dev_pw}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+
+server:
+  error:
+    include-message: never
+    include-stacktrace: never
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-me-to-a-long-random-string-at-least-32-chars}
+    expiration-minutes: 60
+
+logging:
+  level:
+    org.springframework.web: WARN
+    org.hibernate.SQL: WARN
