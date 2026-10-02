@@ -37,6 +37,5 @@ public class StatusUpdate {
         if (id == null) {
             id = UUID.randomUUID();
         }
-        createdAt = Instant.now();
-    }
+        createdAt = Instant.now().truncatedTo(java.time.temporal.ChronoUnit.HOURS);    }
 }

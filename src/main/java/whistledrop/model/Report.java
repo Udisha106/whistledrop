@@ -52,7 +52,7 @@ public class Report {
         if (id == null) {
             id = UUID.randomUUID();
         }
-        createdAt = Instant.now();
+        createdAt = Instant.now().truncatedTo(java.time.temporal.ChronoUnit.HOURS);
         updatedAt = createdAt;
         if (status == null) {
             status = Status.SUBMITTED;
@@ -61,6 +61,6 @@ public class Report {
 
     @PreUpdate
     void onUpdate() {
-        updatedAt = Instant.now();
+        updatedAt = Instant.now().truncatedTo(java.time.temporal.ChronoUnit.HOURS);
     }
 }
