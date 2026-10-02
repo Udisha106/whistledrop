@@ -51,6 +51,11 @@ public class GlobalExceptionHandler {
     ResponseEntity<ApiError> invalidCredentials(InvalidCredentialsException ex) {
         return build(HttpStatus.UNAUTHORIZED, ex.getMessage(), null);
     }
+    @ExceptionHandler(org.springframework.web.method.annotation.MethodArgumentTypeMismatchException.class)
+    ResponseEntity<ApiError> typeMismatch(
+            org.springframework.web.method.annotation.MethodArgumentTypeMismatchException ex) {
+        return build(HttpStatus.BAD_REQUEST, "Invalid value for parameter '" + ex.getName() + "'", null);
+    }
 
     @ExceptionHandler(Exception.class)
     ResponseEntity<ApiError> fallback(Exception ex) {
