@@ -56,7 +56,10 @@ public class GlobalExceptionHandler {
             org.springframework.web.method.annotation.MethodArgumentTypeMismatchException ex) {
         return build(HttpStatus.BAD_REQUEST, "Invalid value for parameter '" + ex.getName() + "'", null);
     }
-
+    @ExceptionHandler(DuplicateModeratorException.class)
+    ResponseEntity<ApiError> duplicateModerator(DuplicateModeratorException ex) {
+        return build(HttpStatus.CONFLICT, ex.getMessage(), null);
+    }
     @ExceptionHandler(Exception.class)
     ResponseEntity<ApiError> fallback(Exception ex) {
         return build(HttpStatus.INTERNAL_SERVER_ERROR, "Something went wrong", null);
