@@ -21,7 +21,9 @@ app:
   jwt:
     secret: ${JWT_SECRET:change-me-to-a-long-random-string-at-least-32-chars}
     expiration-minutes: 60
-
+  seed:
+    moderator-email: ${SEED_MODERATOR_EMAIL:}
+    moderator-password: ${SEED_MODERATOR_PASSWORD:}
 logging:
   level:
     org.springframework.web: WARN

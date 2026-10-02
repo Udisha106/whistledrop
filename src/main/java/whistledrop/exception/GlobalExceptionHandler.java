@@ -47,6 +47,10 @@ public class GlobalExceptionHandler {
     ResponseEntity<ApiError> conflict(InvalidStatusTransitionException ex) {
         return build(HttpStatus.CONFLICT, ex.getMessage(), null);
     }
+    @ExceptionHandler(InvalidCredentialsException.class)
+    ResponseEntity<ApiError> invalidCredentials(InvalidCredentialsException ex) {
+        return build(HttpStatus.UNAUTHORIZED, ex.getMessage(), null);
+    }
 
     @ExceptionHandler(Exception.class)
     ResponseEntity<ApiError> fallback(Exception ex) {
