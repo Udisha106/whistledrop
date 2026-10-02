@@ -80,8 +80,7 @@ public class ModeratorReportService {
         }
         report.setStatus(newStatus);
         addUpdate(report, newStatus, message);
-        return toView(reports.save(report));
-    }
+        return toView(reports.saveAndFlush(report));    }
 
     @Transactional
     public ModeratorReportView addUpdate(UUID id, String message) {
@@ -91,8 +90,7 @@ public class ModeratorReportService {
                     "Report is " + report.getStatus() + " and is closed to further updates");
         }
         addUpdate(report, report.getStatus(), message);
-        return toView(reports.save(report));
-    }
+        return toView(reports.saveAndFlush(report));    }
 
     private void addUpdate(Report report, Status status, String message) {
         StatusUpdate u = new StatusUpdate();
@@ -100,6 +98,7 @@ public class ModeratorReportService {
         u.setStatus(status);
         u.setMessage(message.trim());
         report.getUpdates().add(u);
+        report.setUpdatedAt(java.time.Instant.now());
     }
 
     private Report find(UUID id) {
