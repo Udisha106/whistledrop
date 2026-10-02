@@ -10,6 +10,27 @@ services:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U whistle -d whistledrop"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: whistledrop-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/whistledrop
+      DB_USER: whistle
+      DB_PASSWORD: whistle_dev_pw
+      JWT_SECRET: ${JWT_SECRET:-dev-only-secret-change-me-32-characters-min}
+      SEED_MODERATOR_EMAIL: ${SEED_MODERATOR_EMAIL:-admin@whistledrop.local}
+      SEED_MODERATOR_PASSWORD: ${SEED_MODERATOR_PASSWORD:-ChangeMe-Dev-123}
+    ports:
+      - "8080:8080"
 
 volumes:
   pgdata:
